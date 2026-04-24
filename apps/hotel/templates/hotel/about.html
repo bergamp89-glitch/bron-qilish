@@ -1,0 +1,88 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}Biz haqimizda{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-small">
+    <div class="container">
+        <span class="section-mini light">About Hotel</span>
+        <h1>Biz haqimizda</h1>
+        <p>
+            {% if site_settings and site_settings.site_tagline %}
+                {{ site_settings.site_tagline }}
+            {% else %}
+                Premium mehmonxona tajribasi va zamonaviy xizmat ko‘rsatish tizimi.
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-layout">
+            <div class="about-content">
+                <span class="section-mini">Luxury Experience</span>
+                <h2>
+                    {% if site_settings and site_settings.site_name %}
+                        {{ site_settings.site_name }}
+                    {% else %}
+                        Zamonaviy bron qilish tizimi va premium xizmat
+                    {% endif %}
+                </h2>
+                <p>
+                    Mehmonlar uchun qulay xona tanlash, xonalarni ko‘rish, batafsil ma’lumot
+                    olish va bron so‘rovini yuborish jarayoni sodda va professional tarzda yaratilgan.
+                </p>
+                <p>
+                    Sayt dizayni premium mehmonxona uslubida qurilgan bo‘lib, foydalanuvchiga
+                    ishonchli, chiroyli va zamonaviy tajriba beradi.
+                </p>
+
+                {% if features %}
+                    <div class="about-points">
+                        {% for feature in features|slice:":3" %}
+                            <div class="about-point">
+                                <strong>{{ feature.title }}</strong>
+                                <span>{{ feature.description|truncatewords:10 }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="about-visual">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80" alt="Hotel lobby">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if facilities %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-mini">Facilities</span>
+                <h2>Mehmonlar uchun qulayliklar</h2>
+            </div>
+        </div>
+
+        <div class="facility-grid">
+            {% for facility in facilities %}
+                <article class="facility-card">
+                    <div class="facility-emoji">
+                        {% if facility.icon %}
+                            {{ facility.icon }}
+                        {% else %}
+                            ✨
+                        {% endif %}
+                    </div>
+                    <h3>{{ facility.title }}</h3>
+                    <p>{{ facility.description }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

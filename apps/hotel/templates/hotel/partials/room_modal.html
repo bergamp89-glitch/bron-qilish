@@ -1,0 +1,143 @@
+<div class="room-modal" id="room-modal-{{ room.id }}">
+    <div class="room-modal-backdrop close-room-modal" data-modal="room-modal-{{ room.id }}"></div>
+
+    <div class="room-modal-dialog">
+        <button type="button" class="room-modal-close close-room-modal" data-modal="room-modal-{{ room.id }}">
+            ×
+        </button>
+
+        <div class="room-modal-grid">
+            <div class="room-slider" data-room-slider>
+                <button type="button" class="slider-nav prev" data-slider-prev>‹</button>
+                <button type="button" class="slider-nav next" data-slider-next>›</button>
+
+                <div class="room-slider-main">
+                    {% if room.images.all %}
+                        {% for img in room.images.all|slice:":4" %}
+                            <img
+                                src="{{ img.image.url }}"
+                                alt="{{ room.title }}"
+                                class="slider-image {% if forloop.first %}active{% endif %}"
+                                data-slider-image
+                            >
+                        {% endfor %}
+                    {% elif room.image %}
+                        <img
+                            src="{{ room.image.url }}"
+                            alt="{{ room.title }}"
+                            class="slider-image active"
+                            data-slider-image
+                        >
+                    {% else %}
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80"
+                            alt="{{ room.title }}"
+                            class="slider-image active"
+                            data-slider-image
+                        >
+                    {% endif %}
+                </div>
+
+                <div class="room-slider-thumbs">
+                    {% if room.images.all %}
+                        {% for img in room.images.all|slice:":4" %}
+                            <img
+                                src="{{ img.image.url }}"
+                                alt="{{ room.title }}"
+                                class="slider-thumb {% if forloop.first %}active{% endif %}"
+                                data-slider-thumb
+                                data-index="{{ forloop.counter0 }}"
+                            >
+                        {% endfor %}
+                    {% elif room.image %}
+                        <img
+                            src="{{ room.image.url }}"
+                            alt="{{ room.title }}"
+                            class="slider-thumb active"
+                            data-slider-thumb
+                            data-index="0"
+                        >
+                    {% else %}
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80"
+                            alt="{{ room.title }}"
+                            class="slider-thumb active"
+                            data-slider-thumb
+                            data-index="0"
+                        >
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="room-modal-content">
+                <span class="detail-chip">{{ room.room_type.name }}</span>
+                <h2>{{ room.title }}</h2>
+                <p class="modern-room-number">Xona raqami: #{{ room.room_number }}</p>
+
+                <div class="room-rating modal-rating">
+                    <span class="rating-star">★</span>
+                    <strong>{{ room.rating }}</strong>
+                    <span>premium rating</span>
+                </div>
+
+                <div class="room-amenities modal-amenities">
+                    {% if room.has_wifi %}
+                        <span class="amenity-chip">📶 Wi-Fi</span>
+                    {% endif %}
+                    {% if room.has_breakfast %}
+                        <span class="amenity-chip">☕ Nonushta</span>
+                    {% endif %}
+                    {% if room.has_ac %}
+                        <span class="amenity-chip">❄️ AC</span>
+                    {% endif %}
+                    {% if room.has_tv %}
+                        <span class="amenity-chip">📺 TV</span>
+                    {% endif %}
+                    {% if room.has_bathroom %}
+                        <span class="amenity-chip">🛁 Hammom</span>
+                    {% endif %}
+                    {% if room.has_balcony %}
+                        <span class="amenity-chip">🌇 Balkon</span>
+                    {% endif %}
+                </div>
+
+                <div class="detail-info-grid">
+                    <div class="info-box">
+                        <span>Narxi</span>
+                        <strong>{{ room.price_per_night|floatformat:0 }} so‘m</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Sig‘imi</span>
+                        <strong>{{ room.capacity }} kishi</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Holati</span>
+                        <strong>{% if room.is_available %}Mavjud{% else %}Band{% endif %}</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Turi</span>
+                        <strong>{{ room.room_type.name }}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-description">
+                    <h3>Xona haqida</h3>
+                    <p>
+                        {% if room.description %}
+                            {{ room.description }}
+                        {% else %}
+                            Bu xona mehmonlar uchun qulay, zamonaviy va premium darajada tayyorlangan.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="detail-actions">
+                    <a href="{% url 'hotel:book_room' room.pk %}" class="btn btn-primary">Bron qilish</a>
+                    <button type="button" class="btn btn-secondary close-room-modal" data-modal="room-modal-{{ room.id }}">
+                        Yopish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

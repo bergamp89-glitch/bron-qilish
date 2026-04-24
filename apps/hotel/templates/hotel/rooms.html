@@ -1,0 +1,118 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}Xonalar{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-small">
+    <div class="container">
+        <span class="section-mini light">Hotel Rooms</span>
+        <h1>Bizning xonalar</h1>
+        <p>Kategoriyalar bo‘yicha xonalarni ko‘ring va o‘zingizga mosini tanlang.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="category-tabs">
+            <a href="{% url 'hotel:room_list' %}" class="category-tab {% if not selected_type %}active{% endif %}">
+                Barchasi
+            </a>
+
+            {% for room_type in room_types %}
+                <a href="{% url 'hotel:room_list' %}?type={{ room_type.id }}"
+                   class="category-tab {% if selected_type == room_type.id|stringformat:'s' %}active{% endif %}">
+                    {{ room_type.name }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <form method="get" class="advanced-filter-bar">
+            <div class="advanced-filter-grid">
+                <div class="filter-field">
+                    <label for="type">Kategoriya</label>
+                    <select name="type" id="type">
+                        <option value="">Barchasi</option>
+                        {% for room_type in room_types %}
+                            <option value="{{ room_type.id }}" {% if selected_type == room_type.id|stringformat:'s' %}selected{% endif %}>
+                                {{ room_type.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="capacity">Sig‘im</label>
+                    <select name="capacity" id="capacity">
+                        <option value="">Istalgan</option>
+                        <option value="1" {% if selected_capacity == "1" %}selected{% endif %}>1+ kishi</option>
+                        <option value="2" {% if selected_capacity == "2" %}selected{% endif %}>2+ kishi</option>
+                        <option value="3" {% if selected_capacity == "3" %}selected{% endif %}>3+ kishi</option>
+                        <option value="4" {% if selected_capacity == "4" %}selected{% endif %}>4+ kishi</option>
+                        <option value="5" {% if selected_capacity == "5" %}selected{% endif %}>5+ kishi</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="min_price">Min narx</label>
+                    <input type="number" name="min_price" id="min_price" value="{{ min_price|default:'' }}" placeholder="Masalan: 200000">
+                </div>
+
+                <div class="filter-field">
+                    <label for="max_price">Max narx</label>
+                    <input type="number" name="max_price" id="max_price" value="{{ max_price|default:'' }}" placeholder="Masalan: 800000">
+                </div>
+
+                <div class="filter-field">
+                    <label for="sort">Saralash</label>
+                    <select name="sort" id="sort">
+                        <option value="">Standart</option>
+                        <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Narx: arzonidan</option>
+                        <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Narx: qimmatidan</option>
+                        <option value="capacity_asc" {% if sort == "capacity_asc" %}selected{% endif %}>Sig‘im: kichigidan</option>
+                        <option value="capacity_desc" {% if sort == "capacity_desc" %}selected{% endif %}>Sig‘im: kattasidan</option>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary">Filterlash</button>
+                    <a href="{% url 'hotel:room_list' %}" class="btn btn-secondary">Tozalash</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="favorites-toolbar">
+            <div class="favorites-toolbar-left">
+                <button type="button" class="favorites-filter-btn active" id="showAllRoomsBtn">
+                    Barchasi
+                </button>
+                <button type="button" class="favorites-filter-btn" id="showFavoriteRoomsBtn">
+                    Sevimlilarim
+                </button>
+            </div>
+
+            <div class="favorites-count-box">
+                Tanlangan xonalar:
+                <strong id="favoritesCount">0</strong>
+            </div>
+        </div>
+
+        <div class="modern-room-grid">
+            {% for item in rooms %}
+                {% include "hotel/partials/room_card.html" with room=item %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>Hozircha xonalar mavjud emas</h3>
+                    <p>Admin panel orqali xonalarni qo‘shing.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="favorites-empty-state" id="favoritesEmptyState" style="display: none;">
+            <div class="empty-state">
+                <h3>Sevimli xonalar topilmadi</h3>
+                <p>Yurakcha tugmasini bosib xonalarni sevimlilarga qo‘shing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

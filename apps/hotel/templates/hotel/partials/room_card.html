@@ -1,0 +1,88 @@
+<div class="room-item-wrapper" data-room-wrapper data-room-id="{{ room.id }}">
+    <article class="modern-room-card">
+        <div class="modern-room-gallery" data-room-card>
+            {% if room.image %}
+                <img src="{{ room.image.url }}" alt="{{ room.title }}" class="modern-room-main-image" data-card-main>
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80" alt="{{ room.title }}" class="modern-room-main-image" data-card-main>
+            {% endif %}
+
+            <div class="modern-room-thumbs">
+                {% for img in room.images.all|slice:":4" %}
+                    <img src="{{ img.image.url }}" alt="{{ room.title }}" data-card-thumb class="{% if forloop.first %}active{% endif %}">
+                {% empty %}
+                    {% if room.image %}
+                        <img src="{{ room.image.url }}" alt="{{ room.title }}" data-card-thumb class="active">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=80" alt="{{ room.title }}" data-card-thumb class="active">
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <span class="room-badge">{{ room.room_type.name }}</span>
+        </div>
+
+        <div class="modern-room-body">
+            <div class="modern-room-head">
+                <div>
+                    <div class="room-title-row">
+                        <h3>{{ room.title }}</h3>
+                        <button type="button" class="favorite-btn" data-favorite-btn data-room-id="{{ room.id }}" aria-label="Favorite">
+                            ♡
+                        </button>
+                    </div>
+
+                    <p class="modern-room-number">Xona raqami: #{{ room.room_number }}</p>
+
+                    <div class="room-rating">
+                        <span class="rating-star">★</span>
+                        <strong>{{ room.rating }}</strong>
+                        <span>premium rating</span>
+                    </div>
+                </div>
+
+                <div class="modern-room-price">
+                    {{ room.price_per_night|floatformat:0 }} so‘m
+                    <span>/ kecha</span>
+                </div>
+            </div>
+
+            <div class="modern-room-meta">
+                <span>Sig‘imi: {{ room.capacity }} kishi</span>
+                <span>Holati: {% if room.is_available %}Mavjud{% else %}Band{% endif %}</span>
+            </div>
+
+            <div class="room-amenities">
+                {% if room.has_wifi %}
+                    <span class="amenity-chip">📶 Wi-Fi</span>
+                {% endif %}
+                {% if room.has_breakfast %}
+                    <span class="amenity-chip">☕ Nonushta</span>
+                {% endif %}
+                {% if room.has_ac %}
+                    <span class="amenity-chip">❄️ AC</span>
+                {% endif %}
+                {% if room.has_tv %}
+                    <span class="amenity-chip">📺 TV</span>
+                {% endif %}
+            </div>
+
+            <p class="modern-room-desc">
+                {% if room.description %}
+                    {{ room.description|truncatewords:20 }}
+                {% else %}
+                    Zamonaviy, qulay va professional interyerga ega premium xona.
+                {% endif %}
+            </p>
+
+            <div class="modern-room-actions">
+                <a href="{% url 'hotel:book_room' room.pk %}" class="btn btn-primary">Bron qilish</a>
+                <button type="button" class="btn btn-secondary open-room-modal" data-modal="room-modal-{{ room.id }}">
+                    Batafsil
+                </button>
+            </div>
+        </div>
+    </article>
+
+    {% include "hotel/partials/room_modal.html" %}
+</div>

@@ -1,0 +1,116 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}Bog‘lanish{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-small">
+    <div class="container">
+        <span class="section-mini light">Contact Us</span>
+        <h1>Bog‘lanish</h1>
+        <p>Biz bilan bog‘laning va savollaringizni yuboring.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-info-card">
+                <span class="section-mini">Contact Info</span>
+                <h2>Biz doimo aloqadamiz</h2>
+                <p>
+                    Mehmonxona, bron yoki qo‘shimcha xizmatlar bo‘yicha savollaringiz bo‘lsa,
+                    quyidagi ma’lumotlar orqali biz bilan bog‘lanishingiz mumkin.
+                </p>
+
+                <div class="contact-info-list">
+                    {% if site_settings and site_settings.phone %}
+                        <div class="contact-info-item">
+                            <strong>Telefon</strong>
+                            <span>{{ site_settings.phone }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if site_settings and site_settings.secondary_phone %}
+                        <div class="contact-info-item">
+                            <strong>Qo‘shimcha telefon</strong>
+                            <span>{{ site_settings.secondary_phone }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if site_settings and site_settings.email %}
+                        <div class="contact-info-item">
+                            <strong>Email</strong>
+                            <span>{{ site_settings.email }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if site_settings and site_settings.address %}
+                        <div class="contact-info-item">
+                            <strong>Manzil</strong>
+                            <span>{{ site_settings.address }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if site_settings and site_settings.working_hours %}
+                        <div class="contact-info-item">
+                            <strong>Ish vaqti</strong>
+                            <span>{{ site_settings.working_hours }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <div class="section-head">
+                    <div>
+                        <span class="section-mini">Send Message</span>
+                        <h2>Xabar yuborish</h2>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="booking-form-grid">
+                        <div class="form-field">
+                            <label for="{{ form.name.id_for_label }}">Ism</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <small class="form-error">{{ form.name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field">
+                            <label for="{{ form.email.id_for_label }}">Email</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <small class="form-error">{{ form.email.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="{{ form.subject.id_for_label }}">Mavzu</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                                <small class="form-error">{{ form.subject.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="{{ form.message.id_for_label }}">Xabar</label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                                <small class="form-error">{{ form.message.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button type="submit" class="btn btn-primary">Xabarni yuborish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

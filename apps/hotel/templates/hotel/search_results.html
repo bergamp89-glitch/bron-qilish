@@ -1,0 +1,83 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}Bo‘sh xonalarni qidirish{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-small">
+    <div class="container">
+        <span class="section-mini light">Availability Search</span>
+        <h1>Bo‘sh xonalarni qidirish</h1>
+        <p>Sana va mehmonlar soni bo‘yicha mos xonalarni toping.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form method="get" class="advanced-filter-bar">
+            <div class="advanced-filter-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="filter-field">
+                    <label for="{{ form.check_in.id_for_label }}">Kelish sanasi</label>
+                    {{ form.check_in }}
+                    {% if form.check_in.errors %}
+                        <small class="form-error">{{ form.check_in.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="filter-field">
+                    <label for="{{ form.check_out.id_for_label }}">Ketish sanasi</label>
+                    {{ form.check_out }}
+                    {% if form.check_out.errors %}
+                        <small class="form-error">{{ form.check_out.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="filter-field">
+                    <label for="{{ form.guests_count.id_for_label }}">Mehmonlar soni</label>
+                    {{ form.guests_count }}
+                    {% if form.guests_count.errors %}
+                        <small class="form-error">{{ form.guests_count.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary">Qidirish</button>
+                    <a href="{% url 'hotel:search_available_rooms' %}" class="btn btn-secondary">Tozalash</a>
+                </div>
+            </div>
+        </form>
+
+        {% if form.non_field_errors %}
+            <div class="form-alert" style="margin-bottom: 20px;">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if search_done %}
+            <div class="section-head">
+                <div>
+                    <span class="section-mini">Search Results</span>
+                    <h2>Mos bo‘sh xonalar</h2>
+                </div>
+            </div>
+
+            <div class="modern-room-grid">
+                {% for item in rooms %}
+                    {% include "hotel/partials/room_card.html" with room=item %}
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>Mos bo‘sh xona topilmadi</h3>
+                        <p>Boshqa sana yoki mehmonlar soni bilan qayta urinib ko‘ring.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Qidiruv ma’lumotlarini kiriting</h3>
+                <p>Kelish sanasi, ketish sanasi va mehmonlar sonini tanlang.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

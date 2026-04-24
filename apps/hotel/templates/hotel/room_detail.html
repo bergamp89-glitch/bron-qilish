@@ -1,0 +1,169 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}{{ room.title }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="detail-layout">
+            <div class="detail-media">
+                <div class="room-slider" data-room-slider>
+                    <button type="button" class="slider-nav prev" data-slider-prev>‹</button>
+                    <button type="button" class="slider-nav next" data-slider-next>›</button>
+
+                    <div class="room-slider-main">
+                        {% if room.images.all %}
+                            {% for img in room.images.all %}
+                                <img
+                                    src="{{ img.image.url }}"
+                                    alt="{{ room.title }}"
+                                    class="slider-image {% if forloop.first %}active{% endif %}"
+                                    data-slider-image
+                                >
+                            {% endfor %}
+                        {% elif room.image %}
+                            <img
+                                src="{{ room.image.url }}"
+                                alt="{{ room.title }}"
+                                class="slider-image active"
+                                data-slider-image
+                            >
+                        {% else %}
+                            <img
+                                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80"
+                                alt="{{ room.title }}"
+                                class="slider-image active"
+                                data-slider-image
+                            >
+                        {% endif %}
+                    </div>
+
+                    <div class="room-slider-thumbs" style="padding: 16px;">
+                        {% if room.images.all %}
+                            {% for img in room.images.all %}
+                                <img
+                                    src="{{ img.image.url }}"
+                                    alt="{{ room.title }}"
+                                    class="slider-thumb {% if forloop.first %}active{% endif %}"
+                                    data-slider-thumb
+                                    data-index="{{ forloop.counter0 }}"
+                                >
+                            {% endfor %}
+                        {% elif room.image %}
+                            <img
+                                src="{{ room.image.url }}"
+                                alt="{{ room.title }}"
+                                class="slider-thumb active"
+                                data-slider-thumb
+                                data-index="0"
+                            >
+                        {% else %}
+                            <img
+                                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80"
+                                alt="{{ room.title }}"
+                                class="slider-thumb active"
+                                data-slider-thumb
+                                data-index="0"
+                            >
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-content">
+                <span class="detail-chip">{{ room.room_type.name }}</span>
+                <h1>{{ room.title }}</h1>
+                <p class="detail-lead">
+                    Premium va qulay yashash uchun moslangan zamonaviy xona.
+                </p>
+
+                <div class="room-rating modal-rating">
+                    <span class="rating-star">★</span>
+                    <strong>{{ room.rating }}</strong>
+                    <span>premium rating</span>
+                </div>
+
+                <div class="detail-price">
+                    {{ room.price_per_night|floatformat:0 }} so‘m
+                    <span>/ kecha</span>
+                </div>
+
+                <div class="room-amenities modal-amenities">
+                    {% if room.has_wifi %}
+                        <span class="amenity-chip">📶 Wi-Fi</span>
+                    {% endif %}
+                    {% if room.has_breakfast %}
+                        <span class="amenity-chip">☕ Nonushta</span>
+                    {% endif %}
+                    {% if room.has_ac %}
+                        <span class="amenity-chip">❄️ AC</span>
+                    {% endif %}
+                    {% if room.has_tv %}
+                        <span class="amenity-chip">📺 TV</span>
+                    {% endif %}
+                    {% if room.has_bathroom %}
+                        <span class="amenity-chip">🛁 Hammom</span>
+                    {% endif %}
+                    {% if room.has_balcony %}
+                        <span class="amenity-chip">🌇 Balkon</span>
+                    {% endif %}
+                </div>
+
+                <div class="detail-info-grid">
+                    <div class="info-box">
+                        <span>Xona raqami</span>
+                        <strong>#{{ room.room_number }}</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Sig‘imi</span>
+                        <strong>{{ room.capacity }} kishi</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Xona turi</span>
+                        <strong>{{ room.room_type.name }}</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Holati</span>
+                        <strong>{% if room.is_available %}Mavjud{% else %}Band{% endif %}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-description">
+                    <h3>Xona haqida</h3>
+                    <p>
+                        {% if room.description %}
+                            {{ room.description }}
+                        {% else %}
+                            Bu xona zamonaviy interyer, qulay muhit va sifatli xizmat bilan ajralib turadi.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="detail-actions">
+                    <a href="{% url 'hotel:room_list' %}" class="btn btn-secondary">Ortga qaytish</a>
+                    <a href="{% url 'hotel:book_room' room.pk %}" class="btn btn-primary">Bron qilish</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if related_rooms %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-mini">O‘xshash variantlar</span>
+                <h2>Yana tavsiya etiladigan xonalar</h2>
+            </div>
+        </div>
+
+        <div class="modern-room-grid">
+            {% for item in related_rooms %}
+                {% include "hotel/partials/room_card.html" with room=item %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

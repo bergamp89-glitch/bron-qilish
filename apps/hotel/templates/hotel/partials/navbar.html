@@ -1,0 +1,42 @@
+<header class="site-header">
+    <div class="container nav-shell">
+        <a href="{% url 'hotel:home' %}" class="brand">
+            {% if site_settings and site_settings.logo %}
+                <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name }}" class="brand-logo-img">
+            {% else %}
+                <span class="brand-mark">HB</span>
+            {% endif %}
+
+            <div class="brand-text">
+                <strong>
+                    {% if site_settings and site_settings.site_name %}
+                        {{ site_settings.site_name }}
+                    {% else %}
+                        Hotel Booking
+                    {% endif %}
+                </strong>
+                <span>
+                    {% if site_settings and site_settings.site_tagline %}
+                        {{ site_settings.site_tagline }}
+                    {% else %}
+                        Premium Stay Experience
+                    {% endif %}
+                </span>
+            </div>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="{% url 'hotel:home' %}">Bosh sahifa</a>
+            <a href="{% url 'hotel:about' %}">Biz haqimizda</a>
+            <a href="{% url 'hotel:room_list' %}">Xonalar</a>
+            <a href="{% url 'hotel:contact' %}">Bog‘lanish</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </div>
+</header>

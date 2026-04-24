@@ -1,0 +1,210 @@
+@media (max-width: 1200px) {
+    .advanced-filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero-grid,
+    .detail-layout,
+    .booking-shell,
+    .about-layout,
+    .contact-layout,
+    .success-layout,
+    .room-modal-grid,
+    .modern-room-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-panel {
+        justify-content: flex-start;
+    }
+
+    .hero-stats,
+    .feature-grid,
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-image,
+    .success-room-image,
+    .about-visual img {
+        min-height: 320px;
+    }
+
+    .modern-room-body {
+        padding: 0 20px 24px 20px;
+    }
+
+    .facility-grid,
+    .testimonial-track,
+    .gallery-grid,
+    .category-showcase-grid,
+    .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-band {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trust-section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .advanced-filter-grid[style] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 860px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px;
+        background: rgba(11, 18, 32, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .favorites-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .favorites-count-box {
+        text-align: center;
+    }
+}
+
+@media (max-width: 720px) {
+    .section {
+        padding: 64px 0;
+    }
+
+    .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-section {
+        padding: 70px 0 56px;
+    }
+
+    .hero-stats,
+    .feature-grid,
+    .footer-grid,
+    .detail-info-grid,
+    .booking-form-grid,
+    .facility-grid,
+    .testimonial-track,
+    .gallery-grid,
+    .category-showcase-grid,
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item.large,
+    .gallery-item.wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .testimonial-card p {
+        min-height: auto;
+    }
+
+    .booking-card,
+    .booking-summary,
+    .success-box,
+    .success-box-left,
+    .about-content,
+    .contact-info-card,
+    .contact-form-card,
+    .detail-content {
+        padding: 22px;
+    }
+
+    .modern-room-head {
+        flex-direction: column;
+    }
+
+    .trust-stats-grid,
+    .hero-mini-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-question {
+        font-size: 16px;
+        padding: 18px 18px;
+    }
+
+    .faq-answer p {
+        padding: 0 18px 18px 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .advanced-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+    }
+
+    .filter-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .modern-room-thumbs,
+    .room-slider-thumbs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modern-room-main-image {
+        height: 240px;
+    }
+
+    .room-slider-main {
+        height: 280px;
+    }
+
+    .slider-thumb {
+        height: 72px;
+    }
+
+    .slider-nav {
+        top: 118px;
+    }
+}

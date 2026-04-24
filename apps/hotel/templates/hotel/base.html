@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            {% if site_settings and site_settings.site_name %}
+                {{ site_settings.site_name }}
+            {% else %}
+                Hotel Booking
+            {% endif %}
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'hotel/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'hotel/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'hotel/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'hotel/css/rooms.css' %}">
+    <link rel="stylesheet" href="{% static 'hotel/css/responsive.css' %}">
+</head>
+<body>
+    {% include "hotel/partials/navbar.html" %}
+
+    {% if messages %}
+        <div class="container page-message-wrap">
+            {% for message in messages %}
+                <div class="message-alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include "hotel/partials/footer.html" %}
+
+    <script src="{% static 'hotel/js/main.js' %}"></script>
+    <script src="{% static 'hotel/js/rooms.js' %}"></script>
+    <script src="{% static 'hotel/js/favorites.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

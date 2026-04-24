@@ -1,0 +1,128 @@
+{% extends "hotel/base.html" %}
+
+{% block title %}Bron qilish{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="booking-shell">
+            <div class="booking-summary">
+                <span class="detail-chip">{{ room.room_type.name }}</span>
+                <h1>{{ room.title }}</h1>
+                <p class="booking-lead">
+                    Premium xona uchun bron ma’lumotlaringizni kiriting.
+                </p>
+
+                {% if room.image %}
+                    <img src="{{ room.image.url }}" alt="{{ room.title }}" class="booking-image">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80" alt="{{ room.title }}" class="booking-image">
+                {% endif %}
+
+                <div class="booking-info-list">
+                    <div class="booking-info-item">
+                        <span>Xona raqami</span>
+                        <strong>{{ room.room_number }}</strong>
+                    </div>
+                    <div class="booking-info-item">
+                        <span>Sig‘imi</span>
+                        <strong>{{ room.capacity }} kishi</strong>
+                    </div>
+                    <div class="booking-info-item">
+                        <span>Narxi</span>
+                        <strong>{{ room.price_per_night|floatformat:0 }} so‘m / kecha</strong>
+                    </div>
+                    <div class="booking-info-item">
+                        <span>Holati</span>
+                        <strong>{% if room.is_available %}Mavjud{% else %}Band{% endif %}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-card">
+                <div class="section-head">
+                    <div>
+                        <span class="section-mini">Booking Form</span>
+                        <h2>Bron ma’lumotlari</h2>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="form-alert">
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="booking-form-grid">
+                        <div class="form-field">
+                            <label for="{{ form.first_name.id_for_label }}">Ism</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <small class="form-error">{{ form.first_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field">
+                            <label for="{{ form.last_name.id_for_label }}">Familiya</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <small class="form-error">{{ form.last_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="{{ form.phone.id_for_label }}">Telefon raqam</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <small class="form-error">{{ form.phone.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field">
+                            <label for="{{ form.check_in.id_for_label }}">Kelish sanasi</label>
+                            {{ form.check_in }}
+                            {% if form.check_in.errors %}
+                                <small class="form-error">{{ form.check_in.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field">
+                            <label for="{{ form.check_out.id_for_label }}">Ketish sanasi</label>
+                            {{ form.check_out }}
+                            {% if form.check_out.errors %}
+                                <small class="form-error">{{ form.check_out.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="{{ form.guests_count.id_for_label }}">Mehmonlar soni</label>
+                            {{ form.guests_count }}
+                            {% if form.guests_count.errors %}
+                                <small class="form-error">{{ form.guests_count.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="{{ form.special_request.id_for_label }}">Maxsus izoh</label>
+                            {{ form.special_request }}
+                            {% if form.special_request.errors %}
+                                <small class="form-error">{{ form.special_request.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <a href="{% url 'hotel:room_list' %}" class="btn btn-secondary">Ortga</a>
+                        <button type="submit" class="btn btn-primary">Bronni yuborish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

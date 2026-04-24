@@ -1,0 +1,66 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>
+                {% if site_settings and site_settings.site_name %}
+                    {{ site_settings.site_name }}
+                {% else %}
+                    Hotel Booking
+                {% endif %}
+            </h3>
+
+            <p>
+                {% if site_settings and site_settings.footer_text %}
+                    {{ site_settings.footer_text }}
+                {% else %}
+                    Zamonaviy mehmonxona bron qilish tizimi. Qulay xonalar,
+                    premium interfeys va professional boshqaruv.
+                {% endif %}
+            </p>
+        </div>
+
+        <div>
+            <h4>Sahifalar</h4>
+            <ul>
+                <li><a href="{% url 'hotel:home' %}">Bosh sahifa</a></li>
+                <li><a href="{% url 'hotel:about' %}">Biz haqimizda</a></li>
+                <li><a href="{% url 'hotel:room_list' %}">Xonalar</a></li>
+                <li><a href="{% url 'hotel:contact' %}">Bog‘lanish</a></li>
+                <li><a href="/admin/">Admin panel</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Bog‘lanish</h4>
+            <ul>
+                {% if site_settings and site_settings.phone %}
+                    <li>Telefon: {{ site_settings.phone }}</li>
+                {% endif %}
+                {% if site_settings and site_settings.secondary_phone %}
+                    <li>Qo‘shimcha: {{ site_settings.secondary_phone }}</li>
+                {% endif %}
+                {% if site_settings and site_settings.email %}
+                    <li>Email: {{ site_settings.email }}</li>
+                {% endif %}
+                {% if site_settings and site_settings.address %}
+                    <li>Manzil: {{ site_settings.address }}</li>
+                {% endif %}
+                {% if site_settings and site_settings.working_hours %}
+                    <li>Ish vaqti: {{ site_settings.working_hours }}</li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>
+                {% if site_settings and site_settings.copyright_text %}
+                    {{ site_settings.copyright_text }}
+                {% else %}
+                    © 2026 Hotel Booking System. Barcha huquqlar himoyalangan.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</footer>
